@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "mode": "orbit",
+  "background": {
+    "seed": 77231,
+    "processors": [
+      { "type": "stellar:random_stars", "count": 4800 },
+      { "type": "stellar:milky_way", "count": 9600, "tiltDeg": 58, "widthDeg": 7, "brightness": 0.85 }
+    ]
+  },
+  "bodies": [
+    {
+      "id": "singularity",
+      "locked": true,
+      "renderer": {
+        "type": "stellar:black_hole",
+        "rotationSpeed": 0.5,
+        "diskTilt": 15,
+        "lensingStrength": 1,
+        "color": 16763535,
+        "intensity": 1.0
+      },
+      "azDeg": 0,
+      "altDeg": 30,
+      "widthDeg": 14,
+      "daylight": { "brightness": 0.08, "heat": 0.08 }
+    }
+  ]
+}

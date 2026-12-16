@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "dimensions": {
+    "minecraft:overworld": {
+      "system": "stellar:three",
+      "body": "planet"
+    },
+    "minecraft:the_end": {
+      "system": "stellar:three",
+      "body": "planet"
+    }
+  }
+}

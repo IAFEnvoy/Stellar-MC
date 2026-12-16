@@ -1,0 +1,19 @@
+{
+  "parent": "stellar:use_telescope",
+  "display": {
+    "icon": {
+      "id": "minecraft:sunflower"
+    },
+    "title": {
+      "translate": "advancements.stellar.look_at_star.title"
+    },
+    "description": {
+      "translate": "advancements.stellar.look_at_star.description"
+    }
+  },
+  "criteria": {
+    "look_at_star": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

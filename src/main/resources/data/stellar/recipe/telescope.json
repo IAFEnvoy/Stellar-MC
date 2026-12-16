@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    " S ",
+    " C "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:spyglass",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "stellar:telescope"
+  }
+}

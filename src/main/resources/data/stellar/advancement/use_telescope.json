@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "stellar:telescope"
+    },
+    "title": {
+      "translate": "advancements.stellar.use_telescope.title"
+    },
+    "description": {
+      "translate": "advancements.stellar.use_telescope.description"
+    }
+  },
+  "criteria": {
+    "use_telescope": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": ["stellar:telescope", "stellar:advanced_telescope"]
+        }
+      }
+    }
+  }
+}

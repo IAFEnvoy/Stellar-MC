@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "mode": "orbit",
+  "bodies": [
+    {
+      "id": "beacon",
+      "locked": true,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:red"
+      },
+      "azDeg": 0,
+      "altDeg": 30,
+      "widthDeg": 5
+    }
+  ]
+}

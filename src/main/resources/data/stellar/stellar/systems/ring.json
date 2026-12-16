@@ -1,0 +1,1139 @@
+{
+  "schema": 2,
+  "mode": "gravity",
+  "secondsPerTick": 10,
+  "step": 1,
+  "epsilon": 1000,
+  "solver": {
+    "type": "barnes_hut",
+    "theta": 0.5,
+    "leafCapacity": 4,
+    "maxDepth": 24
+  },
+  "bodies": [
+    {
+      "id": "primary",
+      "daylight": { "fadeStart": 30000000, "maxDistance": 60000000 },
+      "mass": 1e+24,
+      "radius": 1000000,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:sun"
+      }
+    },
+    {
+      "id": "sat_00",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        20000000,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1826.78679654,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_01",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        19828897.22747621,
+        2610523.84440103,
+        0
+      ],
+      "v": [
+        -238.44352455,
+        1811.15838225,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_02",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        19318516.52578137,
+        5176380.90205042,
+        0
+      ],
+      "v": [
+        -472.80721429,
+        1764.5405459,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_03",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        18477590.65022574,
+        7653668.6473018,
+        0
+      ],
+      "v": [
+        -699.0810415,
+        1687.73093158,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_04",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        17320508.07568878,
+        10000000,
+        0
+      ],
+      "v": [
+        -913.39339827,
+        1582.0437731,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_05",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        15867066.8058247,
+        12175228.58017441,
+        0
+      ],
+      "v": [
+        -1112.07734075,
+        1449.28740703,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_06",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        14142135.62373095,
+        14142135.62373095,
+        0
+      ],
+      "v": [
+        -1291.73333161,
+        1291.73333161,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_07",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        12175228.58017441,
+        15867066.8058247,
+        0
+      ],
+      "v": [
+        -1449.28740703,
+        1112.07734075,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_08",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        10000000,
+        17320508.07568877,
+        0
+      ],
+      "v": [
+        -1582.0437731,
+        913.39339827,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_09",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        7653668.6473018,
+        18477590.65022574,
+        0
+      ],
+      "v": [
+        -1687.73093158,
+        699.0810415,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_10",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        5176380.90205042,
+        19318516.52578137,
+        0
+      ],
+      "v": [
+        -1764.5405459,
+        472.80721429,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_11",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        2610523.84440103,
+        19828897.22747621,
+        0
+      ],
+      "v": [
+        -1811.15838225,
+        238.44352455,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_12",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        0,
+        20000000,
+        0
+      ],
+      "v": [
+        -1826.78679654,
+        0,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_13",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -2610523.84440103,
+        19828897.22747621,
+        0
+      ],
+      "v": [
+        -1811.15838225,
+        -238.44352455,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_14",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -5176380.90205041,
+        19318516.52578137,
+        0
+      ],
+      "v": [
+        -1764.5405459,
+        -472.80721429,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_15",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -7653668.64730179,
+        18477590.65022574,
+        0
+      ],
+      "v": [
+        -1687.73093158,
+        -699.0810415,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_16",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -10000000,
+        17320508.07568878,
+        0
+      ],
+      "v": [
+        -1582.0437731,
+        -913.39339827,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_17",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -12175228.58017441,
+        15867066.8058247,
+        0
+      ],
+      "v": [
+        -1449.28740703,
+        -1112.07734075,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_18",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -14142135.62373095,
+        14142135.62373095,
+        0
+      ],
+      "v": [
+        -1291.73333161,
+        -1291.73333161,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_19",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -15867066.8058247,
+        12175228.58017442,
+        0
+      ],
+      "v": [
+        -1112.07734075,
+        -1449.28740703,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_20",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -17320508.07568878,
+        10000000,
+        0
+      ],
+      "v": [
+        -913.39339827,
+        -1582.0437731,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_21",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -18477590.65022574,
+        7653668.6473018,
+        0
+      ],
+      "v": [
+        -699.0810415,
+        -1687.73093158,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_22",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -19318516.52578136,
+        5176380.90205042,
+        0
+      ],
+      "v": [
+        -472.80721429,
+        -1764.5405459,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_23",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -19828897.22747621,
+        2610523.84440104,
+        0
+      ],
+      "v": [
+        -238.44352455,
+        -1811.15838225,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_24",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -20000000,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        -1826.78679654,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_25",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -19828897.22747621,
+        -2610523.84440104,
+        0
+      ],
+      "v": [
+        238.44352455,
+        -1811.15838225,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_26",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -19318516.52578137,
+        -5176380.90205042,
+        0
+      ],
+      "v": [
+        472.80721429,
+        -1764.5405459,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_27",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -18477590.65022574,
+        -7653668.64730179,
+        0
+      ],
+      "v": [
+        699.0810415,
+        -1687.73093158,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_28",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -17320508.07568878,
+        -9999999.99999999,
+        0
+      ],
+      "v": [
+        913.39339827,
+        -1582.0437731,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_29",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -15867066.8058247,
+        -12175228.58017441,
+        0
+      ],
+      "v": [
+        1112.07734075,
+        -1449.28740703,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_30",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -14142135.62373096,
+        -14142135.62373094,
+        0
+      ],
+      "v": [
+        1291.73333161,
+        -1291.73333161,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_31",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -12175228.58017442,
+        -15867066.8058247,
+        0
+      ],
+      "v": [
+        1449.28740703,
+        -1112.07734075,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_32",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -10000000.00000001,
+        -17320508.07568877,
+        0
+      ],
+      "v": [
+        1582.0437731,
+        -913.39339827,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_33",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -7653668.64730179,
+        -18477590.65022574,
+        0
+      ],
+      "v": [
+        1687.73093158,
+        -699.0810415,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_34",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -5176380.90205041,
+        -19318516.52578137,
+        0
+      ],
+      "v": [
+        1764.5405459,
+        -472.80721429,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_35",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        -2610523.84440103,
+        -19828897.22747621,
+        0
+      ],
+      "v": [
+        1811.15838225,
+        -238.44352455,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_36",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        0,
+        -20000000,
+        0
+      ],
+      "v": [
+        1826.78679654,
+        0,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_37",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        2610523.84440103,
+        -19828897.22747621,
+        0
+      ],
+      "v": [
+        1811.15838225,
+        238.44352455,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_38",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        5176380.90205041,
+        -19318516.52578137,
+        0
+      ],
+      "v": [
+        1764.5405459,
+        472.80721429,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_39",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        7653668.64730178,
+        -18477590.65022574,
+        0
+      ],
+      "v": [
+        1687.73093158,
+        699.0810415,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_40",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        10000000,
+        -17320508.07568877,
+        0
+      ],
+      "v": [
+        1582.0437731,
+        913.39339827,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_41",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        12175228.5801744,
+        -15867066.80582471,
+        0
+      ],
+      "v": [
+        1449.28740703,
+        1112.07734075,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_42",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        14142135.62373095,
+        -14142135.62373095,
+        0
+      ],
+      "v": [
+        1291.73333161,
+        1291.73333161,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_43",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        15867066.8058247,
+        -12175228.58017442,
+        0
+      ],
+      "v": [
+        1112.07734075,
+        1449.28740703,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_44",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        17320508.07568877,
+        -10000000.00000001,
+        0
+      ],
+      "v": [
+        913.39339827,
+        1582.0437731,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_45",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        18477590.65022574,
+        -7653668.64730179,
+        0
+      ],
+      "v": [
+        699.0810415,
+        1687.73093158,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_46",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        19318516.52578136,
+        -5176380.90205043,
+        0
+      ],
+      "v": [
+        472.80721429,
+        1764.5405459,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "sat_47",
+      "mass": 10000000000000000,
+      "radius": 10000,
+      "p": [
+        19828897.22747621,
+        -2610523.84440103,
+        0
+      ],
+      "v": [
+        238.44352455,
+        1811.15838225,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:moon"
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    }
+  ]
+}

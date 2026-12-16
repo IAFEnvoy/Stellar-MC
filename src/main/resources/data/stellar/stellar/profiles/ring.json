@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "dimensions": {
+    "minecraft:overworld": {
+      "system": "stellar:ring",
+      "body": "sat_00"
+    }
+  }
+}

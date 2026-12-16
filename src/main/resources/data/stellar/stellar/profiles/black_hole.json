@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "dimensions": {
+    "minecraft:overworld": {
+      "system": "stellar:black_hole"
+    }
+  }
+}

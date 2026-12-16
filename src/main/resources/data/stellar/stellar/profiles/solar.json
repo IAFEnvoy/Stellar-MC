@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "dimensions": {
+    "minecraft:overworld": {
+      "system": "stellar:sol",
+      "body": "earth"
+    },
+    "minecraft:the_end": {
+      "system": "stellar:sol",
+      "body": "moon"
+    }
+  }
+}

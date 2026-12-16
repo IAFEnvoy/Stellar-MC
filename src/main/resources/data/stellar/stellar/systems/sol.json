@@ -1,0 +1,591 @@
+{
+  "schema": 2,
+  "mode": "orbit",
+  "secondsPerTick": 3.6,
+  "bodies": [
+    {
+      "id": "sun",
+      "daylight": { "fadeStart": 160000000000, "maxDistance": 300000000000 },
+      "origin": true,
+      "radius": 696000000,
+      "renderer": {
+        "type": "stellar:corona",
+        "texture": "stellar:sun",
+        "color": 16765307,
+        "intensity": 1
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      },
+      "visualScale": 3
+    },
+    {
+      "id": "earth",
+      "radius": 6371000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:earth",
+        "equator": {
+          "tiltDeg": 23.4,
+          "nodeDeg": 0
+        },
+        "color": 8444159,
+        "intensity": 1
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 149600000000,
+        "e": 0.0167,
+        "period": 31557600
+      },
+      "spin": {
+        "period": 86400,
+        "phaseDeg": -90,
+        "relativeTo": "sun"
+      }
+    },
+    {
+      "id": "moon",
+      "radius": 1737000,
+      "renderer": {
+        "type": "stellar:moon",
+        "texture": "stellar:moon",
+        "phaseLight": "sun",
+        "color": 11390719,
+        "intensity": 0.42
+      },
+      "orbit": {
+        "parent": "earth",
+        "a": 384400000,
+        "e": 0.055,
+        "period": 2360592,
+        "i": 5.15,
+        "M0": 0
+      },
+      "spin": {
+        "period": 2360592,
+        "phaseDeg": 0
+      },
+      "visualScale": 3.1
+    },
+    {
+      "id": "mercury",
+      "radius": 2440000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:mercury",
+        "equator": {
+          "tiltDeg": 0,
+          "nodeDeg": 0
+        },
+        "color": 15255211,
+        "intensity": 0.85
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 57910000000,
+        "e": 0.2056,
+        "i": 7,
+        "period": 7600608,
+        "M0": 68
+      }
+    },
+    {
+      "id": "venus",
+      "radius": 6052000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:venus",
+        "equator": {
+          "tiltDeg": 177.4,
+          "nodeDeg": 0
+        },
+        "color": 16774070,
+        "intensity": 1.4
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 108210000000,
+        "e": 0.0068,
+        "i": 3.39,
+        "period": 19414080,
+        "M0": 317
+      }
+    },
+    {
+      "id": "mars",
+      "radius": 3390000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:mars",
+        "equator": {
+          "tiltDeg": 25.2,
+          "nodeDeg": 0
+        },
+        "color": 16744532,
+        "intensity": 1.15
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 227940000000,
+        "e": 0.0934,
+        "i": 1.85,
+        "period": 59355072,
+        "M0": 38
+      }
+    },
+    {
+      "id": "jupiter",
+      "radius": 69911000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:jupiter",
+        "equator": {
+          "tiltDeg": 3.1,
+          "nodeDeg": 0
+        },
+        "color": 16766884,
+        "intensity": 1.35
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 778570000000,
+        "e": 0.0489,
+        "i": 1.3,
+        "period": 374335776,
+        "M0": 328
+      }
+    },
+    {
+      "id": "saturn",
+      "radius": 58232000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:saturn",
+        "ringOrbit": "enceladus",
+        "color": 16763518,
+        "intensity": 1.1
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 1433500000000,
+        "e": 0.0565,
+        "i": 2.49,
+        "period": 929577600,
+        "M0": 65
+      }
+    },
+    {
+      "id": "uranus",
+      "radius": 25362000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:uranus",
+        "equator": {
+          "tiltDeg": 97.8,
+          "nodeDeg": 0
+        },
+        "color": 7536617,
+        "intensity": 0.95
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 2872500000000,
+        "e": 0.046,
+        "i": 0.77,
+        "period": 2651529600,
+        "M0": 21
+      }
+    },
+    {
+      "id": "neptune",
+      "radius": 24622000,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:neptune",
+        "equator": {
+          "tiltDeg": 28.3,
+          "nodeDeg": 0
+        },
+        "color": 6856703,
+        "intensity": 0.95
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 4495000000000,
+        "e": 0.009,
+        "i": 1.77,
+        "period": 5199724800,
+        "M0": 297
+      }
+    },
+    {
+      "id": "phobos",
+      "radius": 11100,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:phobos",
+        "color": 10980215,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "mars",
+        "a": 9376000,
+        "e": 0.015,
+        "i": 26.3,
+        "period": 27553.824,
+        "M0": 25
+      }
+    },
+    {
+      "id": "deimos",
+      "radius": 6200,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:deimos",
+        "color": 13217170,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "mars",
+        "a": 23463000,
+        "e": 0.0003,
+        "i": 27,
+        "period": 109074.816,
+        "M0": 165
+      }
+    },
+    {
+      "id": "io",
+      "radius": 1821500,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:io",
+        "color": 15714392,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "jupiter",
+        "a": 421800000,
+        "e": 0.004,
+        "i": 3.1,
+        "period": 152853.696,
+        "M0": 18
+      }
+    },
+    {
+      "id": "europa",
+      "radius": 1560800,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:europa",
+        "color": 14206628,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "jupiter",
+        "a": 671100000,
+        "e": 0.009,
+        "i": 3.6,
+        "period": 306821.952,
+        "M0": 147
+      }
+    },
+    {
+      "id": "ganymede",
+      "radius": 2631200,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:ganymede",
+        "color": 10787465,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "jupiter",
+        "a": 1070400000,
+        "e": 0.001,
+        "i": 3.3,
+        "period": 618153.12,
+        "M0": 244
+      }
+    },
+    {
+      "id": "callisto",
+      "radius": 2410300,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:callisto",
+        "color": 8746859,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "jupiter",
+        "a": 1882700000,
+        "e": 0.007,
+        "i": 3.4,
+        "period": 1441929.6,
+        "M0": 336
+      }
+    },
+    {
+      "id": "mimas",
+      "radius": 198200,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:mimas",
+        "color": 13028304,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 186000000,
+        "e": 0.02,
+        "i": 28.3,
+        "period": 81425.261,
+        "M0": 275.3
+      }
+    },
+    {
+      "id": "enceladus",
+      "radius": 252100,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:enceladus",
+        "color": 14021375,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 238400000,
+        "e": 0.005,
+        "i": 26.7,
+        "period": 118386.835,
+        "M0": 57
+      }
+    },
+    {
+      "id": "tethys",
+      "radius": 531100,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:tethys",
+        "color": 13293018,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 295000000,
+        "e": 0.001,
+        "i": 27.8,
+        "period": 163106.093,
+        "M0": 0
+      }
+    },
+    {
+      "id": "dione",
+      "radius": 561400,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:dione",
+        "color": 12371151,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 377700000,
+        "e": 0.002,
+        "i": 26.7,
+        "period": 236469.542,
+        "M0": 212
+      }
+    },
+    {
+      "id": "rhea",
+      "radius": 763500,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:rhea",
+        "color": 13816266,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 527200000,
+        "e": 0.001,
+        "i": 27,
+        "period": 390312.259,
+        "M0": 31.5
+      }
+    },
+    {
+      "id": "titan",
+      "radius": 2574760,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:titan",
+        "color": 15508550,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 1221900000,
+        "e": 0.029,
+        "i": 27,
+        "period": 1377686.707,
+        "M0": 11.7
+      }
+    },
+    {
+      "id": "hyperion",
+      "radius": 135000,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:hyperion",
+        "color": 11241327,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 1481500000,
+        "e": 0.105,
+        "i": 27.3,
+        "period": 1838303.251,
+        "M0": 122.9
+      }
+    },
+    {
+      "id": "iapetus",
+      "radius": 734300,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:iapetus",
+        "color": 13221813,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "saturn",
+        "a": 3561700000,
+        "e": 0.028,
+        "i": 19.1,
+        "period": 6854198.573,
+        "M0": 74.8
+      }
+    },
+    {
+      "id": "miranda",
+      "radius": 235800,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:miranda",
+        "color": 12170673,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "uranus",
+        "a": 129900000,
+        "e": 0.001,
+        "i": 102.1,
+        "period": 122124.672,
+        "M0": 20
+      }
+    },
+    {
+      "id": "ariel",
+      "radius": 578900,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:ariel",
+        "color": 13487049,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "uranus",
+        "a": 190900000,
+        "e": 0.001,
+        "i": 97.8,
+        "period": 217760.832,
+        "M0": 95
+      }
+    },
+    {
+      "id": "umbriel",
+      "radius": 584700,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:umbriel",
+        "color": 8682368,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "uranus",
+        "a": 266000000,
+        "e": 0.004,
+        "i": 98,
+        "period": 358057.152,
+        "M0": 170
+      }
+    },
+    {
+      "id": "titania",
+      "radius": 788900,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:titania",
+        "color": 12166559,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "uranus",
+        "a": 436300000,
+        "e": 0.001,
+        "i": 97.8,
+        "period": 752187.168,
+        "M0": 250
+      }
+    },
+    {
+      "id": "oberon",
+      "radius": 761400,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:oberon",
+        "color": 10849668,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "uranus",
+        "a": 583500000,
+        "e": 0.001,
+        "i": 97.8,
+        "period": 1163220.48,
+        "M0": 303
+      }
+    },
+    {
+      "id": "triton",
+      "radius": 1353400,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:triton",
+        "color": 15384507,
+        "intensity": 0.72
+      },
+      "orbit": {
+        "parent": "neptune",
+        "a": 354800000,
+        "e": 0.00002,
+        "i": 185.1,
+        "period": 507759.84,
+        "M0": 40
+      }
+    }
+  ],
+  "background": {
+    "seed": 10842,
+    "processors": [
+      { "type": "stellar:random_stars", "count": 4800 },
+      { "type": "stellar:milky_way", "count": 9600, "tiltDeg": 58, "widthDeg": 7, "brightness": 0.85 }
+    ]
+  }
+}

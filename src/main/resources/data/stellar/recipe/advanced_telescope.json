@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["stellar:telescope", "minecraft:gold_ingot", "minecraft:ender_eye"],
+  "result": { "id": "stellar:advanced_telescope" }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 2,
+  "mode": "gravity",
+  "secondsPerTick": 10,
+  "step": 1,
+  "epsilon": 1000,
+  "bodies": [
+    {
+      "id": "a",
+      "mass": 1e+24,
+      "radius": 200000,
+      "p": [
+        -10000000,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        -1800,
+        0
+      ],
+      "texture": "stellar:red",
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "b",
+      "mass": 1e+24,
+      "radius": 200000,
+      "p": [
+        10000000,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        1400,
+        0
+      ],
+      "texture": "stellar:blue",
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    },
+    {
+      "id": "c",
+      "mass": 5e+23,
+      "radius": 150000,
+      "p": [
+        0,
+        15000000,
+        0
+      ],
+      "v": [
+        0,
+        800,
+        0
+      ],
+      "texture": "stellar:gold",
+      "spin": {
+        "period": 86400,
+        "phaseDeg": 0
+      }
+    }
+  ]
+}

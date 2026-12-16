@@ -1,0 +1,101 @@
+{
+  "schema": 2,
+  "mode": "gravity",
+  "collisions": false,
+  "secondsPerTick": 10,
+  "step": 1,
+  "epsilon": 1000,
+  "bodies": [
+    {
+      "id": "a",
+      "daylight": { "fadeStart": 4500000000, "maxDistance": 6500000000 },
+      "mass": 1e+30,
+      "radius": 90000000,
+      "p": [
+        969994360.02,
+        -243087530,
+        0
+      ],
+      "v": [
+        120442.16784706076,
+        111699.84474910241,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:corona",
+        "texture": "stellar:red",
+        "color": 16750164,
+        "intensity": 1
+      }
+    },
+    {
+      "id": "b",
+      "daylight": { "fadeStart": 4500000000, "maxDistance": 6500000000 },
+      "mass": 1e+30,
+      "radius": 90000000,
+      "p": [
+        -970014359.98,
+        243087530,
+        0
+      ],
+      "v": [
+        120442.16784706076,
+        111699.84474910241,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:corona",
+        "texture": "stellar:blue",
+        "color": 11065087,
+        "intensity": 1
+      }
+    },
+    {
+      "id": "c",
+      "daylight": { "fadeStart": 4500000000, "maxDistance": 6500000000 },
+      "mass": 1e+30,
+      "radius": 90000000,
+      "p": [
+        -9999.98000004,
+        0,
+        0
+      ],
+      "v": [
+        -240884.33569412152,
+        -223400.8901838076,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:corona",
+        "texture": "stellar:gold",
+        "color": 16768913,
+        "intensity": 1
+      }
+    },
+    {
+      "id": "planet",
+      "mass": 6e+24,
+      "radius": 6371000,
+      "p": [
+        4999990000.0199995,
+        0,
+        0
+      ],
+      "v": [
+        0,
+        200114.26712895854,
+        0
+      ],
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:earth",
+        "color": 8444159,
+        "intensity": 1
+      },
+      "spin": {
+        "period": 240000,
+        "phaseDeg": 180
+      }
+    }
+  ]
+}
