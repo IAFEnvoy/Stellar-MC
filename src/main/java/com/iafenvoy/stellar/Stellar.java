@@ -1,5 +1,6 @@
 package com.iafenvoy.stellar;
 
+import com.iafenvoy.stellar.data.stars.StarCatalogFiles;
 import com.iafenvoy.stellar.registry.StellarBackgrounds;
 import com.iafenvoy.stellar.registry.StellarBodyRenderers;
 import com.iafenvoy.stellar.registry.StellarItems;
@@ -14,6 +15,7 @@ public class Stellar {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Stellar(IEventBus bus) {
+        StarCatalogFiles.installDefaults();
         StellarBackgrounds.REGISTRY.register(bus);
         StellarBodyRenderers.REGISTRY.register(bus);
         StellarItems.REGISTRY.register(bus);

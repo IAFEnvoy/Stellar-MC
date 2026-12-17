@@ -3,6 +3,7 @@ package com.iafenvoy.stellar.render;
 import com.iafenvoy.stellar.Stellar;
 import com.iafenvoy.stellar.api.render.BodyRenderContext;
 import com.iafenvoy.stellar.api.render.BodyRenderer;
+import com.iafenvoy.stellar.data.stars.StarCatalog;
 import com.iafenvoy.stellar.event.CreateBodyRendererEvent;
 import com.iafenvoy.stellar.network.payload.BackgroundS2CPayload;
 import com.iafenvoy.stellar.network.payload.SkyS2CPayload;
@@ -13,6 +14,7 @@ import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.CustomSkyboxRenderer;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4fStack;
@@ -28,6 +30,10 @@ public final class StellarSkyRenderer {
 
     private static final Map<String, BodyRenderer> renderers = new HashMap<>();
     private static BackgroundS2CPayload cached;
+
+    public static StarCatalog.Star sightedStar(BackgroundS2CPayload config, Vec3 look, float angle, double pixel) {
+        return cached == config ? BackgroundRenderer.sightedStar(config.background(), look, angle, pixel) : null;
+    }
 
     private static void release(BodyRenderer renderer) {
         try {

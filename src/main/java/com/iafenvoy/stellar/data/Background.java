@@ -14,7 +14,6 @@ import java.util.function.Function;
 
 public record Background(long seed, List<BackgroundProcessor> processors) {
     public static final Background EMPTY = new Background(0, List.of());
-
     public static final Codec<Background> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.LONG.optionalFieldOf("seed", 0L).forGetter(Background::seed),
             BackgroundProcessor.CODEC.listOf(0, 8).fieldOf("processors").forGetter(Background::processors)

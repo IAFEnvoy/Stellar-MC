@@ -626,8 +626,7 @@
   "background": {
     "seed": 10842,
     "processors": [
-      { "type": "stellar:random_stars", "count": 4800 },
-      { "type": "stellar:milky_way", "count": 9600, "tiltDeg": 58, "widthDeg": 7, "brightness": 0.85 }
+      { "type": "stellar:star_catalog" }
     ]
   }
 }

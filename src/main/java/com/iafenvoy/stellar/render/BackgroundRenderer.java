@@ -1,8 +1,10 @@
 package com.iafenvoy.stellar.render;
 
 import com.iafenvoy.stellar.Stellar;
+import com.iafenvoy.stellar.api.BackgroundProcessor;
 import com.iafenvoy.stellar.api.render.BackgroundLayerRenderer;
 import com.iafenvoy.stellar.data.Background;
+import com.iafenvoy.stellar.data.stars.StarCatalog;
 import com.iafenvoy.stellar.event.CreateBackgroundRendererEvent;
 import com.iafenvoy.stellar.registry.StellarRenderPipelines;
 import com.mojang.blaze3d.buffers.GpuBuffer;
@@ -13,6 +15,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -39,6 +42,7 @@ final class BackgroundRenderer {
     private static Background cached;
     private static GpuBuffer vertices;
     private static int count;
+    private static float skyBrightness;
 
     static void clear() {
         DYNAMIC.forEach(DynamicLayer::release);
@@ -47,6 +51,7 @@ final class BackgroundRenderer {
         vertices = null;
         cached = null;
         count = 0;
+        skyBrightness = 0;
     }
 
     private static void upload(Background bg) {
@@ -62,13 +67,14 @@ final class BackgroundRenderer {
             }
         }
         count = plan.count();
-        if (count == 0) {
-            cached = bg;
-            return;
-        }
+        if (count > 0) vertices = uploadPoints(count, plan::generate, "Stellar background");
+        cached = bg;
+    }
+
+    static GpuBuffer uploadPoints(int count, BackgroundProcessor.Generator generator, String label) {
         try (ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(4 * count * DefaultVertexFormat.POSITION_TEX_COLOR.getVertexSize())) {
             BufferBuilder b = new BufferBuilder(bytes, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-            plan.generate((x, y, z, size, argb, cloud) -> {
+            generator.generate((x, y, z, size, argb, cloud) -> {
                 // Signed UVs encode tangent offsets. Cloud centers are offset by one.
                 float u = cloud ? 1 : 0;
                 b.addVertex(x, y, z).setUv(u - size, -size).setColor(argb);
@@ -77,14 +83,14 @@ final class BackgroundRenderer {
                 b.addVertex(x, y, z).setUv(u - size, size).setColor(argb);
             });
             try (MeshData mesh = b.buildOrThrow()) {
-                vertices = RenderSystem.getDevice().createBuffer(() -> "Stellar background", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
+                return RenderSystem.getDevice().createBuffer(() -> label, GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
             }
         }
-        cached = bg;
     }
 
     static void draw(Background bg, Matrix4fc view, float angle, float brightness, float phase) {
         if (!bg.equals(cached)) clear();
+        skyBrightness = brightness;
         if (brightness <= 0 || bg.processors().isEmpty()) return;
         try {
             if (cached == null) upload(bg);
@@ -94,7 +100,8 @@ final class BackgroundRenderer {
             Stellar.LOGGER.error("Disabled failing background until next sky change", e);
             return;
         }
-        if (vertices != null) drawStatic(view, angle, brightness, phase);
+        if (vertices != null)
+            drawPoints(vertices, count, new Matrix4f(view).rotateY(-(float) (Math.PI / 2)).rotateX(angle), brightness, phase);
         for (int i = 0; i < DYNAMIC.size(); ) {
             DynamicLayer layer = DYNAMIC.get(i);
             try {
@@ -107,11 +114,20 @@ final class BackgroundRenderer {
         }
     }
 
-    private static void drawStatic(Matrix4fc view, float angle, float brightness, float phase) {
+    static StarCatalog.Star sightedStar(Background background, Vec3 look, float angle, double pixel) {
+        if (cached != background || skyBrightness <= 0) return null;
+        for (DynamicLayer layer : DYNAMIC)
+            if (layer.renderer instanceof StarCatalogRenderer catalog) {
+                StarCatalog.Star target = catalog.sightedStar(look, angle, pixel, skyBrightness);
+                if (target != null) return target;
+            }
+        return null;
+    }
+
+    static void drawPoints(GpuBuffer vertices, int count, Matrix4fc matrix, float brightness, float phase) {
         RenderTarget target = Minecraft.getInstance().getMainRenderTarget();
         RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
         GpuBuffer index = indices.getBuffer(6 * count);
-        Matrix4f matrix = new Matrix4f(view).rotateY(-1.5707963f).rotateX(angle);
         GpuBufferSlice uniforms = RenderSystem.getDynamicUniforms().writeTransform(matrix, new Vector4f(brightness), new Vector3f(), new Matrix4f().m00(2f / target.width).m11(2f / target.height).m22(phase));
         assert target.getColorTextureView() != null;
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Stellar background", target.getColorTextureView(), OptionalInt.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {

@@ -44,14 +44,15 @@ vec2 advance(vec2 uv,float angle) {
     }
     return uv;
 }
-float emission(float u,vec2 node,float t) {
+float emission(float u,vec2 node,float t,float azimuthParity) {
     // Captured/escaped rays use u=3. Keep the shift finite even where edge=0.
     // Avoid divergent returns: gas() uses derivatives across neighboring fragments.
     float radius=max(1.,1./max(.19,u));
     float edge=smoothstep(1.16,1.42,radius)*(1.-smoothstep(2.75,4.6,radius));
     float speed=.52/sqrt(radius);
     float shift=sqrt(1.-.57735/radius)/(1.+speed*node.x);
-    return edge*gas(radius,atan(node.y,node.x+1e-7),t)*pow(shift,3.)*5.2/(.45+radius*radius);
+    float azimuth=atan(azimuthParity*node.y,node.x+1e-7);
+    return edge*gas(radius,azimuth,t)*pow(shift,3.)*5.2/(.45+radius*radius);
 }
 void main() {
     float t=TextureMat[2][2];
@@ -63,9 +64,10 @@ void main() {
     float angle=atan(.115,-dir.y);
     vec2 node=normalize(vec2(dir.x*sin(angle),cos(angle)*1.00659));
     vec2 ray=advance(vec2(0.,1./r),angle);
-    float direct=emission(ray.x,node,t);
+    float direct=emission(ray.x,node,t,1.);
     ray=advance(ray,3.14159265);
-    float secondary=emission(ray.x,-node,t);
+    // Mirror the azimuth of the lower lensed image while sharing the disk clock.
+    float secondary=emission(ray.x,-node,t,-1.);
     float disk=direct+secondary*.84*exp(-direct);
     float photon=.78*exp(-abs(r-1.)/aa)+.17*exp(-abs(r-1.)*18.);
     float haze=.18*exp(-2.7*abs(r-1.26))+.24*exp(-abs(p.y)*4.-.28*p.x*p.x);

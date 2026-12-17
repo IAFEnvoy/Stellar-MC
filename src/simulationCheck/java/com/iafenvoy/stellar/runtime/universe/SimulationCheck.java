@@ -8,7 +8,10 @@ import com.iafenvoy.stellar.data.Background;
 import com.iafenvoy.stellar.data.MoonPhase;
 import com.iafenvoy.stellar.data.background.MilkyWayBackground;
 import com.iafenvoy.stellar.data.background.RandomStarsBackground;
+import com.iafenvoy.stellar.data.background.StarCatalogBackground;
 import com.iafenvoy.stellar.data.body.*;
+import com.iafenvoy.stellar.data.stars.StarCatalog;
+import com.iafenvoy.stellar.data.stars.StarCatalogFiles;
 import com.iafenvoy.stellar.registry.StellarRegistries;
 import com.iafenvoy.stellar.screen.AtlasView;
 import com.mojang.serialization.Codec;
@@ -29,7 +32,8 @@ import static com.iafenvoy.stellar.runtime.universe.Universe.*;
 
 public final class SimulationCheck {
     private static final Map<String, MapCodec<? extends BackgroundProcessor>> LAYERS = Map.of(
-            "stellar:random_stars", RandomStarsBackground.CODEC, "stellar:milky_way", MilkyWayBackground.CODEC, "example:beacon", Beacon.CODEC);
+            "stellar:random_stars", RandomStarsBackground.CODEC, "stellar:milky_way", MilkyWayBackground.CODEC,
+            "stellar:star_catalog", StarCatalogBackground.CODEC, "example:beacon", Beacon.CODEC);
     private static final Map<String, MapCodec<? extends BodyRendererType>> RENDERERS = Map.of(
             "stellar:planet", PlanetBodyRenderer.CODEC, "stellar:moon", MoonBodyRenderer.CODEC,
             "stellar:satellite", SatelliteBodyRenderer.CODEC, "stellar:corona", CoronaBodyRenderer.CODEC,
@@ -67,6 +71,38 @@ public final class SimulationCheck {
 
     static Definition load(String name) throws Exception {
         return parse(Definition.CODEC, source(name));
+    }
+
+    private static void starCatalog() throws Exception {
+        Path directory = Files.createTempDirectory("stellar-stars-");
+        Path bundled = directory.resolve("stars_0_0v0_21.cat");
+        Path added = directory.resolve("extra.CAT");
+        Path readme = directory.resolve("README.md");
+        try {
+            StarCatalogFiles.installDefaults(directory);
+            require(Files.isRegularFile(readme), "catalog README installed");
+            List<StarCatalog.Star> stars = StarCatalog.load(directory);
+            require(stars.size() == 5046, "bundled catalog record count");
+            StarCatalog.Star sirius = stars.getFirst();
+            require(sirius.hip() == 32349 && sirius.magnitudeMillis() == -1460, "Sirius identifier and magnitude");
+            require(Math.abs(Math.toDegrees(Math.atan2(sirius.x(), sirius.y())) - 101.2846) < .001
+                            && Math.abs(Math.toDegrees(Math.asin(-sirius.z())) + 16.7216) < .001,
+                    "catalog direction in observer coordinates at phase zero");
+            Files.move(bundled, added);
+            Files.writeString(bundled, "Invalid catalog supplied by user");
+            StarCatalogFiles.installDefaults(directory);
+            require(Files.readString(bundled).equals("Invalid catalog supplied by user"), "preserve user catalog");
+            require(stars.equals(StarCatalog.load(directory)), "skip invalid files and load added catalogs");
+            Files.delete(bundled);
+            StarCatalogFiles.installDefaults(directory);
+            require(!Files.exists(bundled), "remember removed defaults");
+        } finally {
+            Files.deleteIfExists(bundled);
+            Files.deleteIfExists(added);
+            Files.deleteIfExists(readme);
+            Files.deleteIfExists(directory.resolve(".defaults-installed"));
+            Files.deleteIfExists(directory);
+        }
     }
 
     static Point sun(List<Point> sky) {
@@ -258,6 +294,7 @@ public final class SimulationCheck {
     static void main(String[] args) throws Exception {
         LAYERS.forEach((id, codec) -> Registry.register(StellarRegistries.BACKGROUND_PROCESSOR, Identifier.parse(id), codec));
         RENDERERS.forEach((id, codec) -> Registry.register(StellarRegistries.BODY_RENDERER, Identifier.parse(id), codec));
+        starCatalog();
         Definition threeBody = load("three");
         State initialState = universe(threeBody, null).snapshot();
         State decoded = State.CODEC.parse(NbtOps.INSTANCE, State.CODEC.encodeStart(NbtOps.INSTANCE, initialState).getOrThrow()).getOrThrow();
@@ -419,7 +456,10 @@ public final class SimulationCheck {
         }
         extensions();
         rendererChecks();
-        Background bg = sol.def.background();
+        Background catalog = sol.def.background();
+        require(catalog.processors().equals(List.of(new StarCatalogBackground(1))) && samples(catalog).isEmpty(), "Solar System catalog background");
+        require(catalog.equals(roundTrip(Background.CODEC, catalog)), "catalog background sync round trip");
+        Background bg = holeSystem.def.background();
         List<Sample> stars = samples(bg);
         require(stars.size() == 14400 && samples(fixed.def.background()).isEmpty(), "background defaults");
         require(stars.equals(samples(roundTrip(Background.CODEC, bg))), "background sync round trip");

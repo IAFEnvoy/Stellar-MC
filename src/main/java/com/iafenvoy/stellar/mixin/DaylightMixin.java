@@ -35,7 +35,7 @@ public abstract class DaylightMixin {
     @Inject(method = "addTimelineLayerForAttribute", at = @At("HEAD"), cancellable = true)
     private <T> void stellar$sampleDay(Holder<Timeline> timeline, EnvironmentAttribute<T> attribute, ClockManager clockManager, CallbackInfo ci) {
         Level level = this.stellar$level;
-        if (level == null || !timeline.equals(Timelines.OVERWORLD_DAY)) return;
+        if (level == null || !timeline.is(Timelines.OVERWORLD_DAY)) return;
         if (attribute != EnvironmentAttributes.SKY_LIGHT_LEVEL && attribute != EnvironmentAttributes.SKY_LIGHT_FACTOR
                 && attribute != EnvironmentAttributes.SKY_LIGHT_COLOR && attribute != EnvironmentAttributes.SKY_COLOR
                 && attribute != EnvironmentAttributes.FOG_COLOR && attribute != EnvironmentAttributes.CLOUD_COLOR
