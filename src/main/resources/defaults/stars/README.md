@@ -11,4 +11,8 @@ Put additional Stellarium Hipparcos/Gaia DR3 binary star catalogs directly in `c
 
 A universe enables the catalog through a background processor: `{ "type": "stellar:star_catalog" }`. The built-in Solar System uses it by default. Each client reads its own files. Use the same files on each client for matching skies. Reinstall the bundled catalog by deleting `.defaults-installed` while the game is closed, then restarting. Any existing files are preserved.
 
+The Advanced Telescope displays apparent magnitude, an estimated distance when parallax is available, and a localized name for 47 bright stars in English or Simplified Chinese. Other stars display their HIP or Gaia DR3 number. Resource packs can add star names in `assets/stellar/lang/<locale>.json` using keys such as `star.stellar.hip.32349` or `star.stellar.gaia.<source_id>`. For HIP components B through Z, append the numeric component index, such as `.2` for component B.
+
 默认星表来自 Stellarium 的 `stars/hip_gaia3`，天体数据来自 ESA 的 Hipparcos 和 Gaia DR3。将同格式的 `.cat` 文件放在这个目录中，重启游戏即可加载。每一档只保留一个版本，避免重复恒星。客户端各自读取本地星表，需要多人画面一致时请使用同一组文件。太阳系配置默认启用星表，其他宇宙可以在背景处理器里加入 `{ "type": "stellar:star_catalog" }`。
+
+高级天文望远镜可以显示背景恒星的视星等和根据视差估算的距离。简体中文和英文各提供 47 颗亮星的名称，例如天狼星、织女星、牛郎星和北极星。其余恒星显示 HIP 或 Gaia DR3 编号。
