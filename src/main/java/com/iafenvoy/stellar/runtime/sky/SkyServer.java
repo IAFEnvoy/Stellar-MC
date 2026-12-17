@@ -263,7 +263,7 @@ public final class SkyServer {
             }
             this.pending = null;
         }
-        if (this.pending == null && this.running.values().stream().anyMatch(u -> u.hasMovingBodies())) {
+        if (this.pending == null && this.running.values().stream().anyMatch(Universe::hasMovingBodies)) {
             Map<String, Universe> sims = this.running;
             SkyProfile profile = this.profiles.get(this.active);
             Map<String, String> hashes = this.keys;

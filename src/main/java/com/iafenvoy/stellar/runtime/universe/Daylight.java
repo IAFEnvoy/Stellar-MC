@@ -26,11 +26,11 @@ record Daylight(Optional<Double> maxDistance, Optional<Double> fadeStart, double
         }
     }
 
-    //FIXME::
     double weight(double distance) {
-        if (this.maxDistance.isEmpty() || distance <= this.fadeStart.get()) return 1;
-        if (distance >= this.maxDistance.get()) return 0;
-        double t = (this.maxDistance.get() - distance) / (this.maxDistance.get() - this.fadeStart.get());
+        if (this.maxDistance.isEmpty() || this.fadeStart.isEmpty() || distance <= this.fadeStart.get()) return 1;
+        double maxDistance = this.maxDistance.get(), fadeStart = this.fadeStart.get();
+        if (distance >= maxDistance) return 0;
+        double t = (maxDistance - distance) / (maxDistance - fadeStart);
         return t * t * (3 - 2 * t);
     }
 }

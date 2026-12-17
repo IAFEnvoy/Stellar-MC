@@ -127,6 +127,7 @@ public final class BodyQuads {
         GpuBuffer vertices = quad();
         int rgb = ctx.point().light().rgb();
         GpuBufferSlice uniforms = RenderSystem.getDynamicUniforms().writeTransform(matrix, new Vector4f(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, ctx.opacity()), new Vector3f(), params);
+        assert target.getColorTextureView() != null;
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Stellar sky", target.getColorTextureView(), OptionalInt.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);

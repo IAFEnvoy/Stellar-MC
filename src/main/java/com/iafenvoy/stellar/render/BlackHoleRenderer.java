@@ -29,6 +29,8 @@ final class BlackHoleRenderer implements BodyRenderer {
         if (skyCopy == null) skyCopy = new TextureTarget("Stellar lens", target.width, target.height, false);
         else if (skyCopy.width != target.width || skyCopy.height != target.height)
             skyCopy.resize(target.width, target.height);
+        assert target.getColorTexture() != null;
+        assert skyCopy.getColorTexture() != null;
         RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(target.getColorTexture(), skyCopy.getColorTexture(), 0, 0, 0, 0, 0, target.width, target.height);
         Matrix4f model = BodyQuads.transform(ctx, ctx.point().size() * 5).rotateY((float) Math.PI);
         float phase = (float) ((ctx.ticks() * this.speed % 80) * (Math.TAU / 80));

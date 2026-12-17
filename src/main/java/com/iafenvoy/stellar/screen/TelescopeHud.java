@@ -44,6 +44,7 @@ public final class TelescopeHud {
 
     public void draw(GuiGraphicsExtractor g, boolean active, BackgroundS2CPayload config, SkyS2CPayload sky) {
         Minecraft mc = Minecraft.getInstance();
+        assert mc.level != null;
         if (!active || mc.options.hideGui || config == null || sky == null || !sky.enabled() || config != this.context
                 || config.epoch() != sky.epoch() || !config.dimension().equals(sky.dimension())
                 || !sky.dimension().equals(mc.level.dimension().identifier().toString())) {
@@ -59,6 +60,7 @@ public final class TelescopeHud {
         double pixel = 2 * Math.tan(Math.toRadians(camera.getFov()) / 2) / g.guiHeight();
         double daylight = mc.level.dimensionType().skybox() == DimensionType.Skybox.END ? 0 : sky.daylight();
         Point target = Universe.sightedBody(sky.points(), look.x, look.y, look.z, daylight, 3 * pixel);
+        assert mc.player != null;
         if (target != null && !TelescopeObservation.clearView(mc.player, look)) target = null;
 
         long now = System.nanoTime();

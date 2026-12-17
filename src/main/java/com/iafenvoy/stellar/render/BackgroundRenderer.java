@@ -113,6 +113,7 @@ final class BackgroundRenderer {
         GpuBuffer index = indices.getBuffer(6 * count);
         Matrix4f matrix = new Matrix4f(view).rotateY(-1.5707963f).rotateX(angle);
         GpuBufferSlice uniforms = RenderSystem.getDynamicUniforms().writeTransform(matrix, new Vector4f(brightness), new Vector3f(), new Matrix4f().m00(2f / target.width).m11(2f / target.height).m22(phase));
+        assert target.getColorTextureView() != null;
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Stellar background", target.getColorTextureView(), OptionalInt.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
             pass.setPipeline(StellarRenderPipelines.BACKGROUND);
             RenderSystem.bindDefaultUniforms(pass);

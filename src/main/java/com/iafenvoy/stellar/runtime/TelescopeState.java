@@ -84,6 +84,7 @@ public final class TelescopeState {
         SkyS2CPayload previous = SkyLighting.clientFrame;
         SkyLighting.clientFrame = next;
         Minecraft mc = Minecraft.getInstance();
+        assert mc.player != null;
         if (previous == null || !previous.enabled() || !next.enabled() || previous.epoch() != next.epoch()
                 || !previous.dimension().equals(next.dimension()) || !scoping()
                 || !mc.player.level().dimension().identifier().toString().equals(next.dimension())) {
