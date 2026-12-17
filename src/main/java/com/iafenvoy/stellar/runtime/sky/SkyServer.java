@@ -234,7 +234,7 @@ public final class SkyServer {
         Map<String, Double> phases = new HashMap<>();
         profile.dimensions().forEach((dim, b) -> {
             Universe system = sims.get(b.system());
-            double phase = system.observerPhase(b.body());
+            double phase = system.observerPhase(b.body(), b.phaseOffsetDeg());
             phases.put(dim, phase);
             List<Point> points = system.sky(b.body(), phase);
             double target = system.daylight(points);

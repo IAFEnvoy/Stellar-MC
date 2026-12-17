@@ -5,7 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.Optional;
 
-record Solver(String type, Optional<Integer> minBodies, Optional<Integer> leafCapacity, Optional<Integer> maxDepth, Optional<Double> theta) {
+record Solver(String type, Optional<Integer> minBodies, Optional<Integer> leafCapacity, Optional<Integer> maxDepth,
+              Optional<Double> theta) {
     static final Codec<Solver> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("type").forGetter(Solver::type),
             Codec.INT.optionalFieldOf("minBodies").forGetter(Solver::minBodies),

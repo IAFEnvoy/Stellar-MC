@@ -19,7 +19,10 @@ import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-import java.util.*;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
 
 final class BackgroundRenderer {
     private record DynamicLayer(Identifier id, BackgroundLayerRenderer renderer) {

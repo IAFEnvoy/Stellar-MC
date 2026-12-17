@@ -10,7 +10,8 @@ import java.util.SplittableRandom;
 
 import static java.lang.StrictMath.*;
 
-public record MilkyWayBackground(int count, float brightness, float tiltDeg, float widthDeg) implements BackgroundProcessor {
+public record MilkyWayBackground(int count, float brightness, float tiltDeg,
+                                 float widthDeg) implements BackgroundProcessor {
     public static final MapCodec<MilkyWayBackground> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.intRange(0, 32000).optionalFieldOf("count", 9000).forGetter(MilkyWayBackground::count),
             Codec.floatRange(0, 2).optionalFieldOf("brightness", 1f).forGetter(MilkyWayBackground::brightness),

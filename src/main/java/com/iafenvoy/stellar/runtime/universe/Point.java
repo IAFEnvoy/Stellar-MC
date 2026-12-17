@@ -44,6 +44,15 @@ public record Point(String bodyId, int phase, double x, double y, double z, doub
         this(bodyId, phase, x, y, z, size, distance, light, false, null);
     }
 
+    private static final double FULL_BRIGHTNESS_DISTANCE = 3 * 149_597_870_700d;
+
+    // Keep nearby bodies readable and apply inverse-square visual falloff beyond 3 AU.
+    public float distanceVisibility() {
+        if (this.star || this.silhouette || this.distance == Double.MAX_VALUE) return 1;
+        double ratio = FULL_BRIGHTNESS_DISTANCE / Math.max(this.distance, FULL_BRIGHTNESS_DISTANCE);
+        return (float) (ratio * ratio);
+    }
+
     public float skyVisibility(double daylight) {
         if (this.star || this.silhouette) return 1;
         // Large nearby disks (e.g. the Moon) retain some daylight contrast.

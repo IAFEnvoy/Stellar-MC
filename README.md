@@ -30,7 +30,7 @@ character. Brighter stars cause longer blindness.
 
 ## Five built-in skies
 
-- **Solar System** (`stellar:solar`) — The default profile includes the Sun, all eight planets, and 21 moons.
+- **Solar System** (`stellar:solar`) — The default profile includes the Sun, all eight planets, Pluto, and 22 moons.
 - **Triple Star** (`stellar:triple`) — Watch three stars from a planet in a system where each body’s gravity affects the
   others.
 - **Black Hole** (`stellar:black_hole`) — Get a clear view of the glowing accretion disk and gravitational lensing.

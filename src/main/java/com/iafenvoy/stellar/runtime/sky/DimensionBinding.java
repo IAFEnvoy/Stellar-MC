@@ -5,9 +5,14 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.Optional;
 
-public record DimensionBinding(String system, String body) {
+public record DimensionBinding(String system, String body, double phaseOffsetDeg) {
     static final Codec<DimensionBinding> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("system").forGetter(DimensionBinding::system),
-            Codec.STRING.optionalFieldOf("body").forGetter(value -> Optional.ofNullable(value.body()))
-    ).apply(i, (system, body) -> new DimensionBinding(system, body.orElse(null))));
+            Codec.STRING.optionalFieldOf("body").forGetter(value -> Optional.ofNullable(value.body())),
+            Codec.DOUBLE.optionalFieldOf("phaseOffsetDeg", 0d).forGetter(DimensionBinding::phaseOffsetDeg)
+    ).apply(i, (system, body, phaseOffsetDeg) -> new DimensionBinding(system, body.orElse(null), phaseOffsetDeg)));
+
+    public DimensionBinding {
+        if (!Double.isFinite(phaseOffsetDeg)) throw new IllegalArgumentException("Expected finite phaseOffsetDeg");
+    }
 }

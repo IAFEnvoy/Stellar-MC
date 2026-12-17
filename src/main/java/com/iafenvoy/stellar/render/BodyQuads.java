@@ -23,7 +23,6 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
@@ -65,9 +64,12 @@ public final class BodyQuads {
         switch (event.config()) {
             case BlackHoleBodyRenderer hole -> event.setRenderer(new BlackHoleRenderer(hole));
             case MoonBodyRenderer moon -> event.setRenderer(new MoonRenderer(moon));
-            case CoronaBodyRenderer star -> event.setRenderer(texturedRenderer(star.texture(), StellarRenderPipelines.CORONA));
-            case PlanetBodyRenderer planet -> event.setRenderer(texturedRenderer(planet.texture(), StellarRenderPipelines.PLANET));
-            case SatelliteBodyRenderer satellite -> event.setRenderer(texturedRenderer(satellite.texture(), StellarRenderPipelines.PLANET));
+            case CoronaBodyRenderer star ->
+                    event.setRenderer(texturedRenderer(star.texture(), StellarRenderPipelines.CORONA));
+            case PlanetBodyRenderer planet ->
+                    event.setRenderer(texturedRenderer(planet.texture(), StellarRenderPipelines.PLANET));
+            case SatelliteBodyRenderer satellite ->
+                    event.setRenderer(texturedRenderer(satellite.texture(), StellarRenderPipelines.PLANET));
             default -> {
             } // Extension listeners handle their own configuration types.
         }
@@ -87,6 +89,11 @@ public final class BodyQuads {
 
     private static void textured(BodyRenderContext ctx, Identifier texture, RenderPipeline pipeline) {
         Point p = ctx.point();
+        if (pipeline == StellarRenderPipelines.PLANET) {
+            float distanceFade = p.distanceVisibility();
+            if (distanceFade < 1)
+                ctx = new BodyRenderContext(p, ctx.view(), ctx.pixel(), ctx.opacity() * distanceFade, ctx.ticks());
+        }
         float visibility = 1;
         if (p.light().satellite() && !p.silhouette()) {
             visibility = (float) Math.clamp(Math.max((p.size() / ctx.pixel() - .003) * 8, (.001 / ctx.pixel() - 6) / 40), 0, 1);

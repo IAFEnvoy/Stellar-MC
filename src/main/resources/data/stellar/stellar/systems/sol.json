@@ -579,6 +579,48 @@
         "period": 507759.84,
         "M0": 40
       }
+    },
+    {
+      "id": "pluto",
+      "radius": 1188300,
+      "renderer": {
+        "type": "stellar:planet",
+        "texture": "stellar:pluto",
+        "equator": {
+          "tiltDeg": 112.81,
+          "nodeDeg": 227.35
+        },
+        "color": 15252640,
+        "intensity": 0.8
+      },
+      "orbit": {
+        "parent": "sun",
+        "a": 5906400000000,
+        "e": 0.249,
+        "i": 17.16,
+        "longitudeOfAscendingNode": 110.3,
+        "argumentOfPeriapsis": 113.8,
+        "period": 7824384000,
+        "M0": 14.5
+      }
+    },
+    {
+      "id": "charon",
+      "radius": 606000,
+      "renderer": {
+        "type": "stellar:satellite",
+        "texture": "stellar:charon",
+        "color": 12103598,
+        "intensity": 0.65
+      },
+      "orbit": {
+        "parent": "pluto",
+        "a": 19596000,
+        "i": 112.81,
+        "longitudeOfAscendingNode": 227.35,
+        "period": 551855.98,
+        "M0": 304.1
+      }
     }
   ],
   "background": {

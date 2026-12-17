@@ -50,6 +50,8 @@
   "gui.stellar.atlas.body.stellar.sol.saturn": "Saturn",
   "gui.stellar.atlas.body.stellar.sol.uranus": "Uranus",
   "gui.stellar.atlas.body.stellar.sol.neptune": "Neptune",
+  "gui.stellar.atlas.body.stellar.sol.pluto": "Pluto",
+  "gui.stellar.atlas.body.stellar.sol.charon": "Charon",
   "gui.stellar.atlas.body.stellar.three.planet": "Trisolaris",
   "gui.stellar.atlas.body.stellar.three.a": "Star A",
   "gui.stellar.atlas.body.stellar.three.b": "Star B",

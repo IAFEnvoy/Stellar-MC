@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @EventBusSubscriber
 public final class NetworkManager {
     @SubscribeEvent
-    public static void registerPayloads(RegisterPayloadHandlersEvent event){
+    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
         event.registrar("1")
                 .playToClient(BackgroundS2CPayload.TYPE, BackgroundS2CPayload.STREAM_CODEC)
                 .playToClient(SkyS2CPayload.TYPE, SkyS2CPayload.STREAM_CODEC)

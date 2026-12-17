@@ -3,7 +3,6 @@ package com.iafenvoy.stellar.runtime.universe;
 import com.iafenvoy.stellar.api.BodyRendererType;
 import com.iafenvoy.stellar.api.SkyBody;
 import com.iafenvoy.stellar.api.SkySnapshot;
-import com.iafenvoy.stellar.data.Background;
 import com.iafenvoy.stellar.data.MoonPhase;
 import com.iafenvoy.stellar.data.body.Equator;
 import com.iafenvoy.stellar.data.body.PlanetBodyRenderer;
@@ -72,7 +71,8 @@ public final class Universe {
                 continue;
             }
             require(positive(b.radius()) && b.visualScale() >= 0 && Double.isFinite(b.visualScale()) && (b.spin() == null || positive(b.spin().period()) && Double.isFinite(b.spin().phaseDeg())), "Invalid size/spin: " + b.id());
-            if (physical) require(!b.origin() && b.orbit() == null && positive(b.mass()), "Invalid gravity body: " + b.id());
+            if (physical)
+                require(!b.origin() && b.orbit() == null && positive(b.mass()), "Invalid gravity body: " + b.id());
             else {
                 Orbit o = b.orbit();
                 require(b.origin() ? o == null : o != null && positive(o.a()) && positive(o.period()) && o.e() >= 0 && o.e() < 1
@@ -335,8 +335,12 @@ public final class Universe {
         return Math.clamp(target, previous - .025, previous + .025);
     }
 
-    // At the equator the outward normal is (cos(phase), sin(phase), 0).
     public double observerPhase(String observer) {
+        return this.observerPhase(observer, 0);
+    }
+
+    // At the equator the outward normal is (cos(phase), sin(phase), 0).
+    public double observerPhase(String observer, double phaseOffsetDeg) {
         if (observer == null) return 0;
         int site = this.index.get(observer);
         Spin spin = this.moving.get(site).spin();
@@ -346,7 +350,7 @@ public final class Universe {
             Vector3d ref = this.pos[this.index.get(spin.relativeTo().get())];
             phase += Math.atan2(ref.y - this.pos[site].y, ref.x - this.pos[site].x);
         }
-        return phase;
+        return phase + Math.toRadians(phaseOffsetDeg % 360);
     }
 
     List<Point> sky(String observer) {

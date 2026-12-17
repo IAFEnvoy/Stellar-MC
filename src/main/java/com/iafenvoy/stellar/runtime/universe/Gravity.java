@@ -5,7 +5,8 @@ import org.joml.Vector3d;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import static com.iafenvoy.stellar.runtime.universe.Universe.*;
+import static com.iafenvoy.stellar.runtime.universe.Universe.positive;
+import static com.iafenvoy.stellar.runtime.universe.Universe.require;
 
 /**
  * Velocity Verlet with trial buffers. No state is committed before all pairs pass.

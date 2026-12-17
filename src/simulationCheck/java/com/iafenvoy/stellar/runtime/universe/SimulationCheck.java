@@ -337,10 +337,28 @@ public final class SimulationCheck {
         require(fixed.pos.length == 0 && Math.abs(fixed.sky(null).getFirst().y() - 0.5) < 1e-12, "locked altitude");
         Universe sol = universe(load("sol"), null);
         checkEclipses(sol);
+        List<Point> solarSky = sol.sky("earth");
+        Map<String, Float> distanceVisibility = new HashMap<>();
+        solarSky.forEach(point -> distanceVisibility.put(point.bodyId(), point.distanceVisibility()));
+        require(distanceVisibility.get("moon") == 1 && distanceVisibility.get("sun") == 1, "nearby Moon and Sun retain brightness");
+        require(distanceVisibility.get("uranus") < .05 && distanceVisibility.get("neptune") < distanceVisibility.get("uranus"),
+                "outer planets dim with distance");
+        Body charon = sol.moving.get(sol.index.get("charon"));
+        require(charon.orbit().parent().equals("pluto") && charon.renderer().satellite(), "Charon orbits Pluto as a satellite");
+        double moonPeriod = sol.moving.get(sol.index.get("moon")).orbit().period();
+        for (int sample = 0; sample < 24; sample++) {
+            sol.time = sample * moonPeriod / 24;
+            sol.orbit();
+            double phase = sol.observerPhase("moon", 180);
+            Point earthFromMoon = sol.sky("moon", phase).stream().filter(point -> point.bodyId().equals("earth")).findFirst().orElseThrow();
+            require(earthFromMoon.y() > .98, "Earth stays above the lunar observer throughout its orbit");
+        }
+        sol.time = 0;
+        sol.orbit();
         Vector3d earth = new Vector3d(sol.pos[1]);
         sol.time = 31557600;
         sol.orbit();
-        require(sol.pos[1].distance(earth) < 0.01 && sol.sky("earth").size() == 29, "orbit closure");
+        require(sol.pos[1].distance(earth) < 0.01 && sol.sky("earth").size() == 31, "orbit closure");
         int moons = 0;
         for (Body body : sol.moving) {
             Orbit orbit = body.orbit();
@@ -356,7 +374,7 @@ public final class SimulationCheck {
             require(orbit.a() * (1 - orbit.e()) > sol.moving.get(parent).radius() + body.radius(), "intersecting orbit");
             moons++;
         }
-        require(moons == 21, "satellite count");
+        require(moons == 22, "satellite count");
         sol.syncClock(0);
         Point titan = sol.sky("earth").stream().filter(p -> p.bodyId().equals("titan")).findFirst().orElseThrow();
         Point saturn = sol.sky("earth").stream().filter(p -> p.bodyId().equals("saturn")).findFirst().orElseThrow();

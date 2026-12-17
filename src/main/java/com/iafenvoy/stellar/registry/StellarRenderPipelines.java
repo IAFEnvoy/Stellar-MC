@@ -16,11 +16,11 @@ import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 @EventBusSubscriber(Dist.CLIENT)
 public final class StellarRenderPipelines {
     public static final RenderPipeline BACKGROUND = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
-             .withLocation(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "pipeline/background"))
-             .withVertexShader(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "core/background"))
-             .withFragmentShader(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "core/background"))
-             .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-             .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS).build();
+            .withLocation(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "pipeline/background"))
+            .withVertexShader(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "core/background"))
+            .withFragmentShader(Identifier.fromNamespaceAndPath(Stellar.MOD_ID, "core/background"))
+            .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
+            .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS).build();
     public static final RenderPipeline CORONA = pipeline("corona");
     public static final RenderPipeline PLANET = pipeline("planet");
     public static final RenderPipeline BLACK_HOLE = pipeline("black_hole");

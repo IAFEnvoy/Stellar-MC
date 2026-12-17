@@ -50,6 +50,8 @@
   "gui.stellar.atlas.body.stellar.sol.saturn": "土星",
   "gui.stellar.atlas.body.stellar.sol.uranus": "天王星",
   "gui.stellar.atlas.body.stellar.sol.neptune": "海王星",
+  "gui.stellar.atlas.body.stellar.sol.pluto": "冥王星",
+  "gui.stellar.atlas.body.stellar.sol.charon": "卡戎",
   "gui.stellar.atlas.body.stellar.three.planet": "三体星",
   "gui.stellar.atlas.body.stellar.three.a": "恒星 A",
   "gui.stellar.atlas.body.stellar.three.b": "恒星 B",
